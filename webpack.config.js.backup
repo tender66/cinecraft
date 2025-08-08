@@ -1,0 +1,12 @@
+const createExpoWebpackConfigAsync = require('@expo/webpack-config');
+
+module.exports = async function (env, argv) {
+  const config = await createExpoWebpackConfigAsync(env, argv);
+  // Définit la variable d'env EXPO_ROUTER_APP_ROOT pour Webpack
+  config.plugins.push(
+    new (require('webpack')).DefinePlugin({
+      'process.env.EXPO_ROUTER_APP_ROOT': JSON.stringify('./app'),
+    })
+  );
+  return config;
+};
